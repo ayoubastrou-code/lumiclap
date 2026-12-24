@@ -54,6 +54,15 @@ h2{font:400 clamp(32px,4vw,52px)/1.05 Fraunces,serif;letter-spacing:-.02em;margi
 .item:hover img,.item:focus-visible img{transform:translateY(-6px);box-shadow:0 24px 40px -18px rgba(22,19,15,.4)}
 .item b{display:block;margin-top:12px;font-weight:600;letter-spacing:.04em}
 .item span{font-size:13px;color:var(--mute)}
+.ig{grid-column:1/-1;padding:28px 0 20px;min-width:0}.ig h2{font-size:clamp(26px,3vw,40px);margin:0}.ig small{color:var(--mute);font-size:13px}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:16px 0 12px}
+.phone{flex:none;width:276px;scroll-snap-align:start;background:#fff;border:6px solid var(--ink);border-radius:30px;overflow:hidden;font-size:13px;line-height:1.4}
+.phone header{position:static;background:none;backdrop-filter:none;border:0;display:flex;align-items:center;gap:10px;padding:12px;font-weight:600}
+.av{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:600;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--accent)}
+.phone button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.phone img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.bio{display:flex;align-items:center;gap:14px;padding:2px 14px 12px}.bio .av{width:62px;height:62px;font-size:24px}.bio b{display:block}.bio div span{color:var(--mute)}
+.acts{display:flex;gap:6px;padding:0 12px 12px}.acts i{flex:1;font-style:normal;font-weight:600;text-align:center;padding:6px 0;border-radius:8px;background:#efefef}.acts i:first-child{background:var(--ink);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
 .steps,.prices{display:grid;gap:20px}
 .steps{grid-template-columns:repeat(3,1fr)}
 .prices{grid-template-columns:repeat(4,1fr)}
@@ -119,6 +128,14 @@ D.forEach(([b,g],i)=>{
  el.onclick=()=>{box.querySelector("img").src=src;box.querySelector("p").textContent=`${b.toUpperCase()} · ${g}`;box.showModal()};
  grid.append(el);
 });
+// sample brand profiles after the first 8 posters; tiles use the small copies in img/t
+const IG=[["Kravvo","Streetwear","#1467e0"],["Ostrelle","Womenswear","#5b1622"],["Wimzle","Kidswear","#e0559a"],["Bramholt","Menswear","#1f5138"],["Auveline","Soft tailoring","#a5714a"],["Tinyloom","Baby knitwear","#5f86a6"]];
+const ig=document.createElement("div");ig.className="ig";
+ig.innerHTML=`<h2>How it looks on Instagram</h2><small>Sample accounts</small><div class="row">${IG.map(([b,t,k])=>{
+ const a=`<span class="av" style="background:${k}">${b[0]}</span>`,p=D.map((d,i)=>[d,i+1]).filter(([d])=>d[0]===b);
+ return `<div class="phone"><header>${b}</header><div class="bio">${a}<div><b>${t}</b><span>${p.length} posts</span></div></div><div class="acts" aria-hidden="true"><i>Follow</i><i>Message</i></div><div class="tiles">${p.map(([d,n])=>`<button data-n="${n}"><img src="img/t/${n}.jpg" alt="${b} ${d[1]} poster" loading="lazy"></button>`).join("")}</div></div>`}).join("")}</div>`;
+ig.onclick=e=>{const n=e.target.closest("button")?.dataset.n;if(n)grid.querySelectorAll(".item")[n-1].click()};
+grid.children[8].before(ig);
 box.onclick=e=>{if(e.target.tagName!=="IMG")box.close()};
 </script>
 </body>
