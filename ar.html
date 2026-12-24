@@ -62,7 +62,7 @@ h2{font:400 clamp(32px,4vw,52px)/1.05 'El Messiri',serif;letter-spacing:-.02em;m
 .sb{direction:ltr;display:flex;justify-content:space-between;align-items:center;height:38px;padding:6px 24px 0 30px;font-weight:600;font-size:14px}.sb svg{width:56px;height:14px;fill:currentColor;stroke:none}
 .tb{display:flex;align-items:center;height:40px;padding:0 12px;gap:12px}.tb>:nth-child(2){flex:1;font-size:16px;text-align:center}.tb i{width:23px}
 .us{display:flex;align-items:center;gap:9px;height:48px;padding:0 12px}.us b{flex:1}
-.ring{flex:none;padding:2px;border-radius:50%;background:linear-gradient(45deg,#ffd600,#ff7a00 25%,#ff0069 55%,#d300c5 85%,#7638fa)}.ring span{display:grid;place-items:center;width:34px;height:34px;border:2px solid #fff;border-radius:50%;color:#fff;font:600 8px/1 var(--lf);overflow:hidden}
+.ring{flex:none;padding:2px;border-radius:50%;background:linear-gradient(45deg,#ffd600,#ff7a00 25%,#ff0069 55%,#d300c5 85%,#7638fa)}.ring span{display:grid;place-items:center;width:34px;height:34px;border:2px solid #fff;border-radius:50%;color:#fff;font:600 8px/1 var(--lf);text-align:center;overflow:hidden}
 .big span{width:78px;height:78px;border-width:3px;font-size:16px}
 .po img{aspect-ratio:4/5}
 .ac{display:flex;align-items:center;gap:5px;height:44px;padding:0 12px;font-weight:600}.ac b{margin-inline-end:8px}.ac svg:last-child{margin-inline-start:auto}.ac .on{fill:#ff3040;stroke:#ff3040}
@@ -75,7 +75,8 @@ h2{font:400 clamp(32px,4vw,52px)/1.05 'El Messiri',serif;letter-spacing:-.02em;m
 [dir=rtl] .fl{transform:scaleX(-1)}
 .rw{position:relative}.go{position:absolute;top:calc(50% - 34px);z-index:2;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 6px 20px rgba(22,19,15,.3);cursor:pointer;transition:opacity .2s}
 .go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.go.l{left:-16px}.go.r{right:-16px}.go:disabled{opacity:0;pointer-events:none}
-@media(max-width:520px){.phone{zoom:.7}.row{gap:12px;padding-bottom:28px}}
+.mini .phone{zoom:var(--z)}.mini .grid{margin-top:16px;justify-items:start}
+@media(max-width:520px){.row .phone{zoom:.7}.row{gap:12px;padding-bottom:28px}}
 .steps,.prices{display:grid;gap:20px}
 .steps{grid-template-columns:repeat(3,1fr)}
 .prices{grid-template-columns:repeat(4,1fr)}
@@ -154,23 +155,30 @@ const I=(p,c="")=>`<svg class="${c}" viewBox="0 0 24 24">${p}</svg>`,
 const SB='<div class="sb"><span>9:41</span><svg viewBox="0 0 56 14"><path d="M0 9h3v4H0Zm4.500-2.500h3V13h-3ZM9 4h3v9H9Zm4.500-3h3v12h-3Z"/><path d="M27 2.200c2.700 0 5.200 1 7 2.900l-1.500 1.600a7.800 7.800 0 0 0-11 0L20 5.100a10 10 0 0 1 7-2.900Zm0 4.200c1.600 0 3 .600 4.100 1.700L27 12.600l-4.100-4.500A5.800 5.800 0 0 1 27 6.400Z"/><rect x="37" y="2" width="16" height="10" rx="3"/><rect x="54" y="5" width="1.500" height="4" rx=".7"/></svg></div>',
  NV=`<div class="nv">${I(home)+I(reel)+I(send)+I(find)+I(me)}</div>`,av=(a,c="")=>`<div class="ring ${c}"><span style="background:${a.k}">${a.b}</span></div>`,
  btn=(n,g,s)=>`<button data-n="${n}"><img src="${s}" alt="${g}" loading="lazy"></button>`,
- post=(a,n,[l,c,r,s],x,on)=>`<div class="phone">${SB}<div class="tb">${I(back,"fl")}<b>${T.posts}</b><i></i></div><div class="us">${av(a)}<b dir="ltr" style="text-align:start">${a.h}</b>${I(dots)}</div><div class="po">${btn(n,`${a.b} ${D[n-1][1]}`,`${T.dir}/${n}.jpg`)}</div><div class="ac">${I(heart,on?"on":"")}<b>${l}</b>${I(cmt,"fl")}<b>${c}</b>${I(rep)}<b>${r}</b>${I(send,"fl")}<b>${s}</b>${I(save)}</div><div class="ct"><b><bdi>${a.h}</bdi></b> ${x}</div><div class="g">${T.ago}</div>${NV}</div>`;
-const T={posts:"المنشورات",dir:"img-ar",ago:"قبل يومين"};
-const P=[[31,"fanoos.abayat","#3b2c17",["2,418","96","41","187"],"ليالي رمضان وصلت ✨",1],[21,"neela.thobes","#27406b",["1,932","74","28","143"],"أزرق الخليل، بتطريز كثيف.",0],[37,"kahk.kids","#c9628a",["3,106","158","62","291"],"فستان العيد لأميرتك 🎀",1],[17,"hara.hoodies.shop","#1467e0",["2,075","112","37","164"],"شو رأيكم باللون؟",0],[13,"aqeeq.coats","#5b1622",["1,274","52","19","88"],"أحمر قانٍ، ترنش جلد.",0],[27,"zaytoona.denim","#7a5716",["1,688","61","24","97"],"جينز البلد، بتطريز على الجيوب.",1]];
-const phones=P.map(([n,h,k,c,x,on])=>post({b:D[n-1][0],h,k},n,c,x,on)).join("");
+ post=(a,n,[l,c,r,s],x,on)=>`<div class="phone">${SB}<div class="tb">${I(back,"fl")}<b>${T.posts}</b><i></i></div><div class="us">${av(a)}<b dir="ltr" style="text-align:start">${a.h}</b>${I(dots)}</div><div class="po">${btn(n,`${a.b} ${D[n-1][1]}`,`${T.dir}/${String(n).padStart(2,"0")}.jpg`)}</div><div class="ac">${I(heart,on?"on":"")}<b>${l}</b>${I(cmt,"fl")}<b>${c}</b>${I(rep)}<b>${r}</b>${I(send,"fl")}<b>${s}</b>${I(save)}</div><div class="ct"><b><bdi>${a.h}</bdi></b> ${x}</div><div class="g">${T.ago[n%4]}</div>${NV}</div>`;
+const T={posts:"المنشورات",dir:"img-ar",ago:["قبل يومين","قبل ٥ ساعات","قبل يوم","قبل ٤ أيام"]};
+const P=[[31,"fanoos.abayat","#3b2c17",["2,418","96","41","187"],"ليالي رمضان وصلت ✨",1],[21,"neela.thobes","#27406b",["1,932","74","28","143"],"أزرق الخليل، بتطريز كثيف.",0],[37,"kahk.kids","#c9628a",["3,106","158","62","291"],"فستان العيد لأميرتك 🎀",1],[17,"hara.hoodies.shop","#1467e0",["2,075","112","37","164"],"شو رأيكم باللون؟",0],[13,"aqeeq.coats","#5b1622",["1,274","52","19","88"],"أحمر قانٍ، ترنش جلد.",0],[27,"zaytoona.denim","#7a5716",["1,688","61","24","97"],"جينز البلد، بتطريز على الجيوب.",1],[18,"qaylula.sets","#6d1a2c",["2,260","83","35","121"],"على مهلك، اليوم إجازة 😌",0],[22,"bayyara.thobes","#c2562a",["1,745","66","22","109"],"ثوب يافا، بلون البرتقال 🍊",1],[12,"mozn.furcoats","#8d7b62",["2,154","91","38","160"],"لمسة غيم في عزّ البرد.",1],[30,"maramiya.shawls","#3d452b",["1,386","47","16","72"],"دفء الجبل على كتفك 🌿",0],[32,"sajjada.isdal","#a9727a",["2,891","134","57","246"],"إسدال الراحة، بطرحة متصلة.",1],[39,"ghazl.knits","#8a7355",["1,508","58","20","84"],"طقم البيت لأيام الشتا ☕",0]];
+const S=[[28,"dabkeh.hoodies","#222",["2,037","88","33","152"],"خطوة الأرض، بشريط تطريز.",1],[33,"hinna.maxi","#5c6630",["1,663","59","25","101"],"فستان الخروجة وصل 💚",0],[35,"saeedi.galabeya","#8a6a3c",["1,214","43","17","65"],"جلابية الجمعة، قطن مريح.",0],[5,"ghorza.jackets","#5d5f3a",["2,376","97","40","178"],"تراث يومي مع الجينز.",1],[14,"nokhatha.coats","#2c3e55",["1,592","55","21","93"],"حارس البحر، صوف ثقيل ⚓",0],[1,"nakhla.thobes","#8c1f28",["3,418","171","69","305"],"ثوب الأرض، غرزة غرزة ❤️",1],[8,"sarw.bags","#a8492a",["1,829","72","31","126"],"سرو غزة على كتفك.",1],[3,"shabaka.kufiya","#333",["2,745","118","64","233"],"كوفية الأصل.",0]];
+const show=L=>L.map(([n,h,k,c,x,on])=>post({b:D[n-1][0],h,k},n,c,x,on)).join(""),phones=show(P),small=show(S);
 const ig=document.createElement("div");ig.className="ig";
 ig.innerHTML=`<h2>هكذا تظهر على إنستغرام</h2><small>نماذج توضيحية: الحسابات والأرقام ليست حقيقية.</small><div class="rw"><div class="row">${phones}</div><button class="go l" aria-label="تحريك لليسار"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="go r" aria-label="تحريك لليمين"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>`;
 ig.onclick=e=>{const n=e.target.closest("button")?.dataset.n;if(n)grid.querySelectorAll(".item")[n-1].click()};
 grid.children[8].before(ig);
-// row moves by itself while on screen; any touch, wheel, key or arrow press hands control to the visitor
+// row moves by itself while on screen; a touch, wheel, key or arrow press pauses it for 4 seconds
 const row=ig.querySelector(".row"),[goL,goR]=ig.querySelectorAll(".go"),rtl=getComputedStyle(row).direction==="rtl";
 const step=()=>row.children[1].getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap),atEnd=()=>Math.abs(row.scrollLeft)+row.clientWidth>=row.scrollWidth-6;
 const move=d=>row.scrollBy({left:d*step(),behavior:"smooth"}),sync=()=>{const s=Math.abs(row.scrollLeft)<6,e=atEnd();goL.disabled=rtl?e:s;goR.disabled=rtl?s:e};
-let timer=0;const stop=()=>{clearInterval(timer);seen.disconnect()};
-const seen=new IntersectionObserver(([x])=>{clearInterval(timer);if(x.isIntersecting)timer=setInterval(()=>{if(!box.open)atEnd()?row.scrollTo({left:0,behavior:"smooth"}):move(rtl?-1:1)},2600)},{threshold:.5});
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches)seen.observe(row);
-["pointerdown","wheel","keydown"].forEach(t=>ig.addEventListener(t,stop,{passive:true}));
+let timer=0,hold=0,seen=false;const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const play=()=>{clearInterval(timer);if(seen&&!calm)timer=setInterval(()=>{if(!box.open)atEnd()?row.scrollTo({left:0,behavior:"smooth"}):move(rtl?-1:1)},2600)};
+const rest=()=>{clearInterval(timer);clearTimeout(hold);hold=setTimeout(play,4000)};
+new IntersectionObserver(([x])=>{seen=x.isIntersecting;play()},{threshold:.5}).observe(row);
+["pointerdown","touchend","wheel","keydown"].forEach(t=>row.parentNode.addEventListener(t,rest,{passive:true}));
 goL.onclick=()=>move(-1);goR.onclick=()=>move(1);row.addEventListener("scroll",sync,{passive:true});addEventListener("resize",sync);sync();
+// small phones after the last poster, in the same columns as the posters
+const mini=document.createElement("div");mini.className="ig mini";
+mini.innerHTML=`<h2>المزيد على إنستغرام</h2><small>نماذج توضيحية: الحسابات والأرقام ليست حقيقية.</small><div class="grid">${small}</div>`;mini.onclick=ig.onclick;grid.append(mini);
+const cells=mini.querySelector(".grid"),fit=()=>{const g=getComputedStyle(cells),n=g.gridTemplateColumns.split(" ").length;mini.style.setProperty("--z",(cells.clientWidth-parseFloat(g.columnGap)*(n-1))/n/312)};
+new ResizeObserver(fit).observe(cells);fit();
 box.onclick=e=>{if(e.target.tagName!=="IMG")box.close()};
 </script>
 </body>

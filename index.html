@@ -62,8 +62,8 @@ h2{font:400 clamp(32px,4vw,52px)/1.05 Fraunces,serif;letter-spacing:-.02em;margi
 .sb{direction:ltr;display:flex;justify-content:space-between;align-items:center;height:38px;padding:6px 24px 0 30px;font-weight:600;font-size:14px}.sb svg{width:56px;height:14px;fill:currentColor;stroke:none}
 .tb{display:flex;align-items:center;height:40px;padding:0 12px;gap:12px}.tb>:nth-child(2){flex:1;font-size:16px;text-align:center}.tb i{width:23px}
 .us{display:flex;align-items:center;gap:9px;height:48px;padding:0 12px}.us b{flex:1}
-.ring{flex:none;padding:2px;border-radius:50%;background:linear-gradient(45deg,#ffd600,#ff7a00 25%,#ff0069 55%,#d300c5 85%,#7638fa)}.ring span{display:grid;place-items:center;width:34px;height:34px;border:2px solid #fff;border-radius:50%;color:#fff;font:600 8px/1 var(--lf);overflow:hidden}
-.big span{width:78px;height:78px;border-width:3px;font-size:16px}
+.ring{flex:none;padding:2px;border-radius:50%;background:linear-gradient(45deg,#ffd600,#ff7a00 25%,#ff0069 55%,#d300c5 85%,#7638fa)}.ring span{display:grid;place-items:center;width:34px;height:34px;border:2px solid #fff;border-radius:50%;color:#fff;font:600 6.5px/1 var(--lf);text-align:center;overflow:hidden}
+.big span{width:78px;height:78px;border-width:3px;font-size:15px}
 .po img{aspect-ratio:4/5}
 .ac{display:flex;align-items:center;gap:5px;height:44px;padding:0 12px;font-weight:600}.ac b{margin-inline-end:8px}.ac svg:last-child{margin-inline-start:auto}.ac .on{fill:#ff3040;stroke:#ff3040}
 .ct{padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ct+.g{padding:3px 12px;font-size:11px}
@@ -75,7 +75,8 @@ h2{font:400 clamp(32px,4vw,52px)/1.05 Fraunces,serif;letter-spacing:-.02em;margi
 [dir=rtl] .fl{transform:scaleX(-1)}
 .rw{position:relative}.go{position:absolute;top:calc(50% - 34px);z-index:2;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 6px 20px rgba(22,19,15,.3);cursor:pointer;transition:opacity .2s}
 .go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.go.l{left:-16px}.go.r{right:-16px}.go:disabled{opacity:0;pointer-events:none}
-@media(max-width:520px){.phone{zoom:.7}.row{gap:12px;padding-bottom:28px}}
+.mini .phone{zoom:var(--z)}.mini .grid{margin-top:16px;justify-items:start}
+@media(max-width:520px){.row .phone{zoom:.7}.row{gap:12px;padding-bottom:28px}}
 .steps,.prices{display:grid;gap:20px}
 .steps{grid-template-columns:repeat(3,1fr)}
 .prices{grid-template-columns:repeat(4,1fr)}
@@ -153,25 +154,32 @@ const I=(p,c="")=>`<svg class="${c}" viewBox="0 0 24 24">${p}</svg>`,
 const SB='<div class="sb"><span>9:41</span><svg viewBox="0 0 56 14"><path d="M0 9h3v4H0Zm4.500-2.500h3V13h-3ZM9 4h3v9H9Zm4.500-3h3v12h-3Z"/><path d="M27 2.200c2.700 0 5.200 1 7 2.900l-1.500 1.600a7.800 7.800 0 0 0-11 0L20 5.100a10 10 0 0 1 7-2.900Zm0 4.200c1.600 0 3 .600 4.100 1.700L27 12.600l-4.100-4.500A5.800 5.800 0 0 1 27 6.400Z"/><rect x="37" y="2" width="16" height="10" rx="3"/><rect x="54" y="5" width="1.500" height="4" rx=".7"/></svg></div>',
  NV=`<div class="nv">${I(home)+I(reel)+I(send)+I(find)+I(me)}</div>`,av=(a,c="")=>`<div class="ring ${c}"><span style="background:${a.k}">${a.b}</span></div>`,
  btn=(n,g,s)=>`<button data-n="${n}"><img src="${s}" alt="${g}" loading="lazy"></button>`,
- post=(a,n,[l,c,r,s],x,on)=>`<div class="phone">${SB}<div class="tb">${I(back,"fl")}<b>${T.posts}</b><i></i></div><div class="us">${av(a)}<b dir="ltr" style="text-align:start">${a.h}</b>${I(dots)}</div><div class="po">${btn(n,`${a.b} ${D[n-1][1]}`,`${T.dir}/${n}.jpg`)}</div><div class="ac">${I(heart,on?"on":"")}<b>${l}</b>${I(cmt,"fl")}<b>${c}</b>${I(rep)}<b>${r}</b>${I(send,"fl")}<b>${s}</b>${I(save)}</div><div class="ct"><b><bdi>${a.h}</bdi></b> ${x}</div><div class="g">${T.ago}</div>${NV}</div>`;
-const T={posts:"Posts",dir:"img",ago:"2 days ago"};
+ post=(a,n,[l,c,r,s],x,on)=>`<div class="phone">${SB}<div class="tb">${I(back,"fl")}<b>${T.posts}</b><i></i></div><div class="us">${av(a)}<b dir="ltr" style="text-align:start">${a.h}</b>${I(dots)}</div><div class="po">${btn(n,`${a.b} ${D[n-1][1]}`,`${T.dir}/${String(n).padStart(2,"0")}.jpg`)}</div><div class="ac">${I(heart,on?"on":"")}<b>${l}</b>${I(cmt,"fl")}<b>${c}</b>${I(rep)}<b>${r}</b>${I(send,"fl")}<b>${s}</b>${I(save)}</div><div class="ct"><b><bdi>${a.h}</bdi></b> ${x}</div><div class="g">${T.ago[n%4]}</div>${NV}</div>`;
+const T={posts:"Posts",dir:"img",ago:["2 days ago","5 hours ago","1 day ago","4 days ago"]};
 const profile=(a,fo,fg)=>{const p=D.map((d,i)=>[d,i+1]).filter(([d])=>d[0]===a.b);
  return `<div class="phone">${SB}<div class="tb">${I(back)}<b>${a.h}</b>${I(dots)}</div><div class="pf">${av(a,"big")}<div><b>${a.b}</b><div class="st"><span><b>${p.length}</b>posts</span><span><b>${fo}</b>followers</span><span><b>${fg}</b>following</span></div></div></div><div class="bi"><span class="g">Clothing (Brand)</span><br>${a.t}</div><div class="fb"><i>Follow</i><i>Message</i></div><div class="ts">${I(grd)+I(reel)+I(rep)+I(tag)}</div><div class="tiles">${p.map(([d,n])=>btn(n,`${a.b} ${d[1]}`,`img/t/${n}.jpg`)).join("")}</div>${NV}</div>`};
-const A=[{b:"Kravvo",h:"kravvo.wear",k:"#111",t:"Loud streetwear, small drops."},{b:"Ostrelle",h:"ostrelle.studio",k:"#5b1622",t:"Womenswear made to be kept."},{b:"Wimzle",h:"wimzle.kids",k:"#e0559a",t:"Clothes for kids who never sit still."},{b:"Bramholt",h:"bramholt.co",k:"#1f3d2e",t:"Menswear for cold mornings."}];
-const phones=post(A[0],61,["2,418","96","41","187"],"Acid wash is back 💜",1)+profile(A[0],"18.6K","212")+post(A[1],29,["1,932","74","28","143"],"Deep Red is live now.",0)+profile(A[1],"24.1K","180")+post(A[2],67,["3,106","158","62","291"],"Dino Dash has landed 🦖",1)+profile(A[2],"31.7K","96")+post(A[3],47,["1,274","52","19","88"],"Wool lined, winter ready.",0)+profile(A[3],"9,842","304");
+const A=[{b:"Kravvo",h:"kravvo.wear",k:"#111",t:"Loud streetwear, small drops."},{b:"Ostrelle",h:"ostrelle.studio",k:"#5b1622",t:"Womenswear made to be kept."},{b:"Wimzle",h:"wimzle.kids",k:"#e0559a",t:"Clothes for kids who never sit still."},{b:"Bramholt",h:"bramholt.co",k:"#1f3d2e",t:"Menswear for cold mornings."},{b:"Auveline",h:"auveline.studio",k:"#9a5f3c",t:"Made for slow mornings."},{b:"Palomea",h:"palomea.sets",k:"#2f7d68",t:"Easy pieces, sunny days."},{b:"Tinyloom",h:"tinyloom.knitshop",k:"#b5762a",t:"Soft things for small people."},{b:"Caldwyn",h:"caldwyn.shirts",k:"#26415c",t:"Shirtmakers."},{b:"Nordune",h:"nordune.basics",k:"#1d2a33",t:"Everyday essentials."},{b:"Norvekt",h:"norvekt.outerwear",k:"#c2410c"},{b:"Velmora",h:"velmora.coats",k:"#6b4a2f"}];
+const phones=post(A[0],61,["2,418","96","41","187"],"Acid wash is back 💜",1)+profile(A[0],"18.6K","212")+post(A[1],29,["1,932","74","28","143"],"Deep Red is live now.",0)+profile(A[1],"24.1K","180")+post(A[2],67,["3,106","158","62","291"],"Dino Dash has landed 🦖",1)+profile(A[2],"31.7K","96")+post(A[3],47,["1,274","52","19","88"],"Wool lined, winter ready.",0)+profile(A[3],"9,842","304")+post(A[4],35,["2,260","83","35","121"],"The little blazer, in pink 🌸",1)+profile(A[4],"15.3K","148")+post(A[5],39,["1,745","66","22","109"],"Sun Kit is back in stock ☀️",0)+profile(A[5],"12.9K","231")+post(A[6],74,["2,891","134","57","246"],"Honey Knit is here 🍯",1)+profile(A[6],"27.4K","119");
+const small=post(A[7],54,["1,386","47","16","72"],"Club Stripe, ready for Sunday.",0)+profile(A[7],"8,310","167")+post(A[9],2,["2,154","91","38","160"],"Built for real cold ❄️",1)+post(A[2],72,["3,418","171","69","305"],"Snow Go! Who is ready?",1)+post(A[8],57,["1,508","58","20","84"],"Cargo Mode: on.",1)+profile(A[8],"11.2K","203")+post(A[0],64,["2,037","88","33","152"],"Loud Vest. Hard to miss 💚",0)+post(A[10],1,["1,663","59","25","101"],"The trench you keep for years.",0);
 const ig=document.createElement("div");ig.className="ig";
 ig.innerHTML=`<h2>How it looks on Instagram</h2><small>Mock-ups. Accounts and numbers are made up.</small><div class="rw"><div class="row">${phones}</div><button class="go l" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="go r" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>`;
 ig.onclick=e=>{const n=e.target.closest("button")?.dataset.n;if(n)grid.querySelectorAll(".item")[n-1].click()};
 grid.children[8].before(ig);
-// row moves by itself while on screen; any touch, wheel, key or arrow press hands control to the visitor
+// row moves by itself while on screen; a touch, wheel, key or arrow press pauses it for 4 seconds
 const row=ig.querySelector(".row"),[goL,goR]=ig.querySelectorAll(".go"),rtl=getComputedStyle(row).direction==="rtl";
 const step=()=>row.children[1].getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap),atEnd=()=>Math.abs(row.scrollLeft)+row.clientWidth>=row.scrollWidth-6;
 const move=d=>row.scrollBy({left:d*step(),behavior:"smooth"}),sync=()=>{const s=Math.abs(row.scrollLeft)<6,e=atEnd();goL.disabled=rtl?e:s;goR.disabled=rtl?s:e};
-let timer=0;const stop=()=>{clearInterval(timer);seen.disconnect()};
-const seen=new IntersectionObserver(([x])=>{clearInterval(timer);if(x.isIntersecting)timer=setInterval(()=>{if(!box.open)atEnd()?row.scrollTo({left:0,behavior:"smooth"}):move(rtl?-1:1)},2600)},{threshold:.5});
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches)seen.observe(row);
-["pointerdown","wheel","keydown"].forEach(t=>ig.addEventListener(t,stop,{passive:true}));
+let timer=0,hold=0,seen=false;const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const play=()=>{clearInterval(timer);if(seen&&!calm)timer=setInterval(()=>{if(!box.open)atEnd()?row.scrollTo({left:0,behavior:"smooth"}):move(rtl?-1:1)},2600)};
+const rest=()=>{clearInterval(timer);clearTimeout(hold);hold=setTimeout(play,4000)};
+new IntersectionObserver(([x])=>{seen=x.isIntersecting;play()},{threshold:.5}).observe(row);
+["pointerdown","touchend","wheel","keydown"].forEach(t=>row.parentNode.addEventListener(t,rest,{passive:true}));
 goL.onclick=()=>move(-1);goR.onclick=()=>move(1);row.addEventListener("scroll",sync,{passive:true});addEventListener("resize",sync);sync();
+// small phones after the last poster, in the same columns as the posters
+const mini=document.createElement("div");mini.className="ig mini";
+mini.innerHTML=`<h2>More on Instagram</h2><small>Mock-ups. Accounts and numbers are made up.</small><div class="grid">${small}</div>`;mini.onclick=ig.onclick;grid.append(mini);
+const cells=mini.querySelector(".grid"),fit=()=>{const g=getComputedStyle(cells),n=g.gridTemplateColumns.split(" ").length;mini.style.setProperty("--z",(cells.clientWidth-parseFloat(g.columnGap)*(n-1))/n/312)};
+new ResizeObserver(fit).observe(cells);fit();
 box.onclick=e=>{if(e.target.tagName!=="IMG")box.close()};
 </script>
 </body>
