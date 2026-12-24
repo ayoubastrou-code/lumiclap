@@ -25,8 +25,8 @@ header .wrap{display:flex;align-items:center;height:64px;gap:32px}
 nav{margin-left:auto;display:flex;gap:28px;font-size:14px;font-weight:500}
 nav a:hover{color:var(--accent)}
 .cap{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.hero{padding:40px 24px 8px}
-h1{font:400 clamp(30px,4.2vw,56px)/1.02 Fraunces,serif;letter-spacing:-.025em;margin:12px 0 0;max-width:16em}
+.hero{padding:24px 24px 0}
+h1{font:400 clamp(30px,4.2vw,56px)/1.02 Fraunces,serif;letter-spacing:-.025em;margin:0}
 h1 em{font-style:italic;color:var(--accent)}
 .hero p{font-size:19px;color:var(--mute);max-width:30em}
 .btns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
@@ -46,12 +46,8 @@ h1 em{font-style:italic;color:var(--accent)}
 .wa.float{position:fixed;right:20px;bottom:20px;z-index:6;margin:0;height:60px;padding:0 24px;font-size:16px}
 .end{text-align:center}
 section{padding:72px 0;border-top:1px solid var(--line)}
-#work{border-top:0;padding-top:28px}
+#work{border-top:0;padding-top:20px}
 h2{font:400 clamp(32px,4vw,52px)/1.05 Fraunces,serif;letter-spacing:-.02em;margin:12px 0 8px}
-.head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{font:500 14px Inter,sans-serif;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .item{background:none;border:0;padding:0;text-align:left;cursor:zoom-in;color:inherit;font:inherit}
 .item img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--line);transition:transform .35s,box-shadow .35s}
@@ -83,21 +79,15 @@ dialog button{position:fixed;top:16px;right:20px;width:44px;height:44px;border-r
 <body>
 <header><div class="wrap">
  <a class="logo" href="#top"><svg viewBox="22 6 56 80" aria-hidden="true"><path fill="currentColor" d="M26 38h16v28h30v16H26z"/><g transform="rotate(-16 26 32)"><rect x="26" y="20" width="48" height="12" rx="2" fill="#e8551f"/><path d="M36 20l6 12M48 20l6 12M60 20l6 12" stroke="#f4f1ec" stroke-width="4"/></g></svg>lumiclap</a>
- <nav><a href="#work">Work</a><a href="#how">How it works</a><a href="ar.html" lang="ar">عربي</a></nav>
+ <nav><a href="#how">How it works</a><a href="ar.html" lang="ar">عربي</a></nav>
 </div></header>
 
 <main id="top">
 <div class="wrap hero">
- <div class="cap">Poster studio for clothing brands</div>
- <h1>One garment photo in. One <em>launch-ready</em> poster out.</h1>
- <a class="wa" href="https://wa.me/212630172627" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.800-2.900-.2-.3A8.200 8.200 0 1 1 12 20.2Zm4.500-6.100c-.25-.12-1.460-.72-1.690-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.970-.15.160-.29.180-.540.060a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.720-1.350.08-.160.04-.300-.02-.430-.060-.120-.560-1.350-.770-1.840-.2-.490-.4-.42-.56-.43h-.470a.900.900 0 0 0-.660.300 2.760 2.760 0 0 0-.860 2.050c0 1.210.880 2.380 1 2.540.130.170 1.740 2.650 4.210 3.720 1.560.670 2.170.730 2.950.620.470-.070 1.460-.600 1.670-1.170.200-.580.200-1.070.140-1.180-.060-.100-.220-.160-.470-.290Z"/></svg>Chat with us on WhatsApp</a>
+ <h1>Your photo in, <em>poster out</em></h1>
 </div>
 
 <section id="work"><div class="wrap">
- <div class="head">
-  <div><div class="cap">Selected work</div><h2>78 posters, 33 brands</h2></div>
-  <div class="filters" id="filters"></div>
- </div>
  <div class="grid" id="grid"></div>
  <p class="note">Sample concepts. All brand names shown are fictional and made for demonstration. Designs are produced with AI-assisted tools and reviewed by a human designer before delivery.</p>
 </div></section>
@@ -120,20 +110,14 @@ dialog button{position:fixed;top:16px;right:20px;width:44px;height:44px;border-r
 <dialog id="box"><button aria-label="Close">×</button><img alt=""><p></p></dialog>
 
 <script>
-const D=[["Velmora","Trench coat","Womens"],["Norvekt","Puffer jacket","Outdoor"],["Talvene","Denim jacket","Mens"],["Zavira","Satin dress","Womens"],["Piploo","Kids raincoat","Kids"],["Zaylura","Abaya","Womens"],["Brontek","Varsity jacket","Streetwear"],["Tarken","Bomber jacket","Streetwear"],["Woolhavn","Knit sweater","Mens"],["Lumaya","Yoga set","Sport"],["Nexaro","Techwear shell","Streetwear"],["Petalune","Floral dress","Womens"],["Strikora","Football kit","Sport"],["Harlenwick","Wool overcoat","Mens"],["Moovana","Hoodie","Streetwear"],["Serenka","Kimono","Womens"],["Drayforge","Chore jacket","Mens"],["Caldora","Linen set","Mens"],["Bumblekin","Kids overalls","Kids"],["Vermelle","Red suit","Womens"],["Halvore","Heavyweight tee","Streetwear"],["Ruvane","Leather biker jacket","Streetwear"],["Kinetro","Retro track set","Sport"],["Aldermoor","Evergreen suit","Mens"],["Ostrelle","Pleated midi + knit cardigan","Womens"],["Ostrelle","Tweed blazer + mini skirt","Womens"],["Ostrelle","Utility jumpsuit","Womens"],["Ostrelle","Faux fur coat","Womens"],["Ostrelle","Leather trench coat","Womens"],["Ostrelle","Denim maxi dress","Womens"],["Auveline","Ivory silk blouse","Womens"],["Auveline","Satin slip skirt","Womens"],["Auveline","Knitted sweater vest","Womens"],["Auveline","Linen shirt dress","Womens"],["Auveline","Cropped pink blazer","Womens"],["Auveline","Velvet evening gown","Womens"],["Palomea","Scarf, beanie + gloves","Womens"],["Palomea","Satin pyjama set","Womens"],["Palomea","Crochet top + denim shorts","Womens"],["Palomea","Tennis skirt + polo","Womens"],["Palomea","Ribbed knit co-ord","Womens"],["Palomea","One-piece swimsuit","Womens"],["Bramholt","Wool pea coat","Mens"],["Bramholt","Quilted vest + flannel","Mens"],["Bramholt","Corduroy suit","Mens"],["Bramholt","Fur hood parka","Mens"],["Bramholt","Shearling jacket","Mens"],["Bramholt","Cable knit cardigan","Mens"],["Caldwyn","Oxford button-down","Mens"],["Caldwyn","Tipped knitted polo","Mens"],["Caldwyn","Western denim shirt","Mens"],["Caldwyn","Camp collar shirt","Mens"],["Caldwyn","Tuxedo jacket","Mens"],["Caldwyn","Striped rugby shirt","Mens"],["Nordune","Swim trunks","Mens"],["Nordune","Linen shirt + chino shorts","Mens"],["Nordune","Cargo trousers + tee","Mens"],["Nordune","Cotton pyjama set","Mens"],["Nordune","Tank + training shorts","Mens"],["Nordune","Crew neck tee, 3-pack","Mens"],["Kravvo","Tie-dye hoodie","Streetwear"],["Kravvo","Colour block windbreaker","Streetwear"],["Kravvo","Baggy jeans + crop tee","Streetwear"],["Kravvo","Neon puffer vest","Streetwear"],["Kravvo","Coach jacket","Streetwear"],["Kravvo","Velour tracksuit","Streetwear"],["Wimzle","Dinosaur hoodie set","Kids"],["Wimzle","Tulle tutu dress","Kids"],["Wimzle","Denim dungaree dress","Kids"],["Wimzle","School uniform set","Kids"],["Wimzle","Star print pyjamas","Kids"],["Wimzle","Padded snowsuit","Kids"],["Tinyloom","Onesie, bib + booties","Kids"],["Tinyloom","Cardigan + striped leggings","Kids"],["Tinyloom","Swim set + sun hat","Kids"],["Tinyloom","Knitted romper + bonnet","Kids"],["Tinyloom","Tee + shorts set","Kids"],["Tinyloom","Hat, scarf + mittens","Kids"]];
-const grid=document.getElementById("grid"),filters=document.getElementById("filters"),box=document.getElementById("box");
-D.forEach(([b,g,c],i)=>{
+const D=[["Velmora","Trench coat"],["Norvekt","Puffer jacket"],["Talvene","Denim jacket"],["Zavira","Satin dress"],["Piploo","Kids raincoat"],["Zaylura","Abaya"],["Brontek","Varsity jacket"],["Tarken","Bomber jacket"],["Woolhavn","Knit sweater"],["Lumaya","Yoga set"],["Nexaro","Techwear shell"],["Petalune","Floral dress"],["Strikora","Football kit"],["Harlenwick","Wool overcoat"],["Moovana","Hoodie"],["Serenka","Kimono"],["Drayforge","Chore jacket"],["Caldora","Linen set"],["Bumblekin","Kids overalls"],["Vermelle","Red suit"],["Halvore","Heavyweight tee"],["Ruvane","Leather biker jacket"],["Kinetro","Retro track set"],["Aldermoor","Evergreen suit"],["Ostrelle","Pleated midi + knit cardigan"],["Ostrelle","Tweed blazer + mini skirt"],["Ostrelle","Utility jumpsuit"],["Ostrelle","Faux fur coat"],["Ostrelle","Leather trench coat"],["Ostrelle","Denim maxi dress"],["Auveline","Ivory silk blouse"],["Auveline","Satin slip skirt"],["Auveline","Knitted sweater vest"],["Auveline","Linen shirt dress"],["Auveline","Cropped pink blazer"],["Auveline","Velvet evening gown"],["Palomea","Scarf, beanie + gloves"],["Palomea","Satin pyjama set"],["Palomea","Crochet top + denim shorts"],["Palomea","Tennis skirt + polo"],["Palomea","Ribbed knit co-ord"],["Palomea","One-piece swimsuit"],["Bramholt","Wool pea coat"],["Bramholt","Quilted vest + flannel"],["Bramholt","Corduroy suit"],["Bramholt","Fur hood parka"],["Bramholt","Shearling jacket"],["Bramholt","Cable knit cardigan"],["Caldwyn","Oxford button-down"],["Caldwyn","Tipped knitted polo"],["Caldwyn","Western denim shirt"],["Caldwyn","Camp collar shirt"],["Caldwyn","Tuxedo jacket"],["Caldwyn","Striped rugby shirt"],["Nordune","Swim trunks"],["Nordune","Linen shirt + chino shorts"],["Nordune","Cargo trousers + tee"],["Nordune","Cotton pyjama set"],["Nordune","Tank + training shorts"],["Nordune","Crew neck tee, 3-pack"],["Kravvo","Tie-dye hoodie"],["Kravvo","Colour block windbreaker"],["Kravvo","Baggy jeans + crop tee"],["Kravvo","Neon puffer vest"],["Kravvo","Coach jacket"],["Kravvo","Velour tracksuit"],["Wimzle","Dinosaur hoodie set"],["Wimzle","Tulle tutu dress"],["Wimzle","Denim dungaree dress"],["Wimzle","School uniform set"],["Wimzle","Star print pyjamas"],["Wimzle","Padded snowsuit"],["Tinyloom","Onesie, bib + booties"],["Tinyloom","Cardigan + striped leggings"],["Tinyloom","Swim set + sun hat"],["Tinyloom","Knitted romper + bonnet"],["Tinyloom","Tee + shorts set"],["Tinyloom","Hat, scarf + mittens"]];
+const grid=document.getElementById("grid"),box=document.getElementById("box");
+D.forEach(([b,g],i)=>{
  const src=`img/${String(i+1).padStart(2,"0")}.jpg`;
- const el=document.createElement("button");el.className="item";el.dataset.c=c;
- el.innerHTML=`<img src="${src}" alt="${b} ${g} poster" loading="lazy"><b>${b.toUpperCase()}</b><span>${g} · ${c}</span>`;
+ const el=document.createElement("button");el.className="item";
+ el.innerHTML=`<img src="${src}" alt="${b} ${g} poster" loading="lazy"><b>${b.toUpperCase()}</b><span>${g}</span>`;
  el.onclick=()=>{box.querySelector("img").src=src;box.querySelector("p").textContent=`${b.toUpperCase()} · ${g}`;box.showModal()};
  grid.append(el);
-});
-["All",...new Set(D.map(d=>d[2]))].forEach((c,i)=>{
- const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",!i);
- b.onclick=()=>{filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  grid.querySelectorAll(".item").forEach(x=>x.hidden=c!=="All"&&x.dataset.c!==c)};
- filters.append(b);
 });
 box.onclick=e=>{if(e.target.tagName!=="IMG")box.close()};
 </script>
