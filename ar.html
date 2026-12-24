@@ -25,8 +25,8 @@ header .wrap{display:flex;align-items:center;height:64px;gap:32px}
 nav{margin-right:auto;display:flex;gap:28px;font-size:14px;font-weight:500}
 nav a:hover{color:var(--accent)}
 .cap{font-size:14px;font-weight:600;color:var(--mute)}
-.hero{padding:40px 24px 8px}
-h1{font:400 clamp(30px,4.2vw,56px)/1.02 'El Messiri',serif;letter-spacing:-.025em;margin:12px 0 0;max-width:16em}
+.hero{padding:24px 24px 0}
+h1{font:400 clamp(30px,4.2vw,56px)/1.02 'El Messiri',serif;letter-spacing:-.025em;margin:0}
 h1 em{font-style:italic;color:var(--accent)}
 .hero p{font-size:19px;color:var(--mute);max-width:30em}
 .btns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
@@ -46,12 +46,8 @@ h1 em{font-style:italic;color:var(--accent)}
 .wa.float{position:fixed;left:20px;bottom:20px;z-index:6;margin:0;height:60px;padding:0 24px;font-size:16px}
 .end{text-align:center}
 section{padding:72px 0;border-top:1px solid var(--line)}
-#work{border-top:0;padding-top:28px}
+#work{border-top:0;padding-top:20px}
 h2{font:400 clamp(32px,4vw,52px)/1.05 'El Messiri',serif;letter-spacing:-.02em;margin:12px 0 8px}
-.head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{font:500 14px 'IBM Plex Sans Arabic',sans-serif;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .item{background:none;border:0;padding:0;text-align:right;cursor:zoom-in;color:inherit;font:inherit}
 .item img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--line);transition:transform .35s,box-shadow .35s}
@@ -84,21 +80,15 @@ dialog button{position:fixed;top:16px;left:20px;width:44px;height:44px;border-ra
 <body>
 <header><div class="wrap">
  <a class="logo" href="#top"><svg viewBox="22 6 56 80" aria-hidden="true"><path fill="currentColor" d="M26 38h16v28h30v16H26z"/><g transform="rotate(-16 26 32)"><rect x="26" y="20" width="48" height="12" rx="2" fill="#e8551f"/><path d="M36 20l6 12M48 20l6 12M60 20l6 12" stroke="#f4f1ec" stroke-width="4"/></g></svg>lumiclap</a>
- <nav><a href="#work">الأعمال</a><a href="#how">طريقة العمل</a><a href="index.html" lang="en">English</a></nav>
+ <nav><a href="#how">طريقة العمل</a><a href="index.html" lang="en">English</a></nav>
 </div></header>
 
 <main id="top">
 <div class="wrap hero">
- <div class="cap">استوديو بوسترات لماركات الملابس</div>
- <h1>صورة قطعة واحدة، و<em>بوستر بيع</em> جاهز بالعربي.</h1>
- <a class="wa" href="https://wa.me/212630172627" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.800-2.900-.2-.3A8.200 8.200 0 1 1 12 20.2Zm4.500-6.100c-.25-.12-1.460-.72-1.690-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.970-.15.160-.29.180-.540.060a6.700 6.700 0 0 1-3.350-2.930c-.25-.44.25-.4.720-1.350.08-.160.04-.300-.02-.430-.060-.120-.560-1.350-.770-1.840-.2-.490-.4-.42-.56-.43h-.470a.900.900 0 0 0-.660.300 2.760 2.760 0 0 0-.860 2.050c0 1.210.880 2.380 1 2.540.130.170 1.740 2.650 4.210 3.720 1.560.670 2.170.730 2.950.620.470-.070 1.460-.600 1.670-1.170.200-.580.200-1.070.140-1.180-.060-.100-.220-.160-.470-.290Z"/></svg>راسلنا على واتساب</a>
+ <h1>صورة منتجك، <em>بوستر جاهز</em></h1>
 </div>
 
 <section id="work"><div class="wrap">
- <div class="head">
-  <div><div class="cap">نماذج عربية</div><h2>٤٠ تصميماً لـ٤٠ ماركة</h2></div>
-  <div class="filters" id="filters"></div>
- </div>
  <div class="grid" id="grid"></div>
  <p class="note">نماذج للعرض. كل أسماء الماركات والأسعار في البوسترات من تأليفنا للتوضيح فقط. التصاميم مصنوعة بأدوات مدعومة بالذكاء الاصطناعي، ويراجعها مصمم قبل التسليم.</p>
 </div></section>
@@ -121,20 +111,14 @@ dialog button{position:fixed;top:16px;left:20px;width:44px;height:44px;border-ra
 <dialog id="box"><button aria-label="إغلاق">×</button><img alt=""><p></p></dialog>
 
 <script>
-const D=[["نخلة", "ثوب رام الله المطرّز", "صناعة فلسطينية"], ["نجمة بيت لحم", "ثوب الملكة التلحمي", "صناعة فلسطينية"], ["شبكة", "كوفية منسوجة", "صناعة فلسطينية"], ["مجدلاويّة", "شال مجدلاوي", "صناعة فلسطينية"], ["غُرزة", "جاكيت بشريط تطريز", "صناعة فلسطينية"], ["ديوان", "قُمباز رجالي", "صناعة فلسطينية"], ["جنّة ونار", "ثوب جنّة ونار", "صناعة فلسطينية"], ["عِرق السرو", "شنطة مطرّزة", "صناعة فلسطينية"], ["عصفورة", "ثوب بنات مطرّز", "صناعة فلسطينية"], ["عين الجمل", "صدريّة مطرّزة", "صناعة فلسطينية"], ["سَمَر", "فستان سهرة", "أزياء عصرية"], ["مُزن", "معطف فرو", "أزياء عصرية"], ["عقيق", "ترنش جلد", "أزياء عصرية"], ["نوخذة", "معطف بحري", "أزياء عصرية"], ["فروة", "جاكيت فرو الخروف", "أزياء عصرية"], ["طلّ", "بلوزة حرير", "أزياء عصرية"], ["حارة", "هودي مصبوغ يدوياً", "أزياء عصرية"], ["قيلولة", "بدلة رياضية", "أزياء عصرية"], ["مربعانيّة", "باركا شتوية", "أزياء عصرية"], ["زُرقة", "فستان دنيم", "أزياء عصرية"], ["نيلة", "ثوب خليلي مصبوغ بالنيلة", "صناعة فلسطينية"], ["بيّارة", "ثوب يافاوي", "صناعة فلسطينية"], ["نَقَب", "ثوب بدوي من بئر السبع", "صناعة فلسطينية"], ["سُنبلة", "ثوب رام الله الأبيض", "صناعة فلسطينية"], ["قِلادة", "عباءة قفطان مطرّزة", "صناعة فلسطينية"], ["مِفتاح", "قميص كتّان مطرّز", "صناعة فلسطينية"], ["زيتونة", "جاكيت جينز مطرّز", "صناعة فلسطينية"], ["دَبكة", "هودي بشريط تطريز", "صناعة فلسطينية"], ["حَنّون", "طقم ولادي بصدرية", "صناعة فلسطينية"], ["ميرميّة", "شال صوف مطرّز", "صناعة فلسطينية"], ["فانوس", "عباية رمضان بتطريز دهبي", "أزياء مصرية"], ["سجّادة", "إسدال صلاة بطرحة", "أزياء مصرية"], ["حِنّة", "فستان ماكسي بليسيه", "أزياء مصرية"], ["قهوة", "كارديجان تريكو طويل", "أزياء مصرية"], ["صعيدي", "جلابية رجالي قطن", "أزياء مصرية"], ["حارة", "هودي بخط عربي", "أزياء مصرية"], ["كحك", "فستان عيد بنات", "أزياء مصرية"], ["عيدية", "بدلة عيد ولادي", "أزياء مصرية"], ["غَزْل", "طقم تريكو شتوي", "أزياء مصرية"], ["نوّة", "بالطو بافر طويل", "أزياء مصرية"]];
-const grid=document.getElementById("grid"),filters=document.getElementById("filters"),box=document.getElementById("box");
-D.forEach(([b,g,c],i)=>{
+const D=[["نخلة", "ثوب رام الله المطرّز"], ["نجمة بيت لحم", "ثوب الملكة التلحمي"], ["شبكة", "كوفية منسوجة"], ["مجدلاويّة", "شال مجدلاوي"], ["غُرزة", "جاكيت بشريط تطريز"], ["ديوان", "قُمباز رجالي"], ["جنّة ونار", "ثوب جنّة ونار"], ["عِرق السرو", "شنطة مطرّزة"], ["عصفورة", "ثوب بنات مطرّز"], ["عين الجمل", "صدريّة مطرّزة"], ["سَمَر", "فستان سهرة"], ["مُزن", "معطف فرو"], ["عقيق", "ترنش جلد"], ["نوخذة", "معطف بحري"], ["فروة", "جاكيت فرو الخروف"], ["طلّ", "بلوزة حرير"], ["حارة", "هودي مصبوغ يدوياً"], ["قيلولة", "بدلة رياضية"], ["مربعانيّة", "باركا شتوية"], ["زُرقة", "فستان دنيم"], ["نيلة", "ثوب خليلي مصبوغ بالنيلة"], ["بيّارة", "ثوب يافاوي"], ["نَقَب", "ثوب بدوي من بئر السبع"], ["سُنبلة", "ثوب رام الله الأبيض"], ["قِلادة", "عباءة قفطان مطرّزة"], ["مِفتاح", "قميص كتّان مطرّز"], ["زيتونة", "جاكيت جينز مطرّز"], ["دَبكة", "هودي بشريط تطريز"], ["حَنّون", "طقم ولادي بصدرية"], ["ميرميّة", "شال صوف مطرّز"], ["فانوس", "عباية رمضان بتطريز دهبي"], ["سجّادة", "إسدال صلاة بطرحة"], ["حِنّة", "فستان ماكسي بليسيه"], ["قهوة", "كارديجان تريكو طويل"], ["صعيدي", "جلابية رجالي قطن"], ["حارة", "هودي بخط عربي"], ["كحك", "فستان عيد بنات"], ["عيدية", "بدلة عيد ولادي"], ["غَزْل", "طقم تريكو شتوي"], ["نوّة", "بالطو بافر طويل"]];
+const grid=document.getElementById("grid"),box=document.getElementById("box");
+D.forEach(([b,g],i)=>{
  const src=`img-ar/${String(i+1).padStart(2,"0")}.jpg`;
- const el=document.createElement("button");el.className="item";el.dataset.c=c;
- el.innerHTML=`<img src="${src}" alt="بوستر ${b}، ${g}" loading="lazy"><b>${b}</b><span>${g} — ${c}</span>`;
+ const el=document.createElement("button");el.className="item";
+ el.innerHTML=`<img src="${src}" alt="بوستر ${b}، ${g}" loading="lazy"><b>${b}</b><span>${g}</span>`;
  el.onclick=()=>{box.querySelector("img").src=src;box.querySelector("p").textContent=`${b} — ${g}`;box.showModal()};
  grid.append(el);
-});
-["الكل",...new Set(D.map(d=>d[2]))].forEach((c,i)=>{
- const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",!i);
- b.onclick=()=>{filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  grid.querySelectorAll(".item").forEach(x=>x.hidden=c!=="الكل"&&x.dataset.c!==c)};
- filters.append(b);
 });
 box.onclick=e=>{if(e.target.tagName!=="IMG")box.close()};
 </script>
