@@ -73,6 +73,8 @@ h2{font:400 clamp(32px,4vw,52px)/1.05 Fraunces,serif;letter-spacing:-.02em;margi
 .ts{display:flex;justify-content:space-around;height:40px;align-items:center}.ts svg:first-child{height:40px;padding:8px 0;box-sizing:content-box;height:23px;border-bottom:2px solid}.ts svg+svg{color:#737373}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px}.tiles img{aspect-ratio:3/4}
 [dir=rtl] .fl{transform:scaleX(-1)}
+.rw{position:relative}.go{position:absolute;top:calc(50% - 34px);z-index:2;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 6px 20px rgba(22,19,15,.3);cursor:pointer;transition:opacity .2s}
+.go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.go.l{left:-16px}.go.r{right:-16px}.go:disabled{opacity:0;pointer-events:none}
 @media(max-width:520px){.phone{zoom:.7}.row{gap:12px;padding-bottom:28px}}
 .steps,.prices{display:grid;gap:20px}
 .steps{grid-template-columns:repeat(3,1fr)}
@@ -158,9 +160,18 @@ const profile=(a,fo,fg)=>{const p=D.map((d,i)=>[d,i+1]).filter(([d])=>d[0]===a.b
 const A=[{b:"Kravvo",h:"kravvo.wear",k:"#111",t:"Loud streetwear, small drops."},{b:"Ostrelle",h:"ostrelle.studio",k:"#5b1622",t:"Womenswear made to be kept."},{b:"Wimzle",h:"wimzle.kids",k:"#e0559a",t:"Clothes for kids who never sit still."},{b:"Bramholt",h:"bramholt.co",k:"#1f3d2e",t:"Menswear for cold mornings."}];
 const phones=post(A[0],61,["2,418","96","41","187"],"Acid wash is back 💜",1)+profile(A[0],"18.6K","212")+post(A[1],29,["1,932","74","28","143"],"Deep Red is live now.",0)+profile(A[1],"24.1K","180")+post(A[2],67,["3,106","158","62","291"],"Dino Dash has landed 🦖",1)+profile(A[2],"31.7K","96")+post(A[3],47,["1,274","52","19","88"],"Wool lined, winter ready.",0)+profile(A[3],"9,842","304");
 const ig=document.createElement("div");ig.className="ig";
-ig.innerHTML=`<h2>How it looks on Instagram</h2><small>Mock-ups. Accounts and numbers are made up.</small><div class="row">${phones}</div>`;
+ig.innerHTML=`<h2>How it looks on Instagram</h2><small>Mock-ups. Accounts and numbers are made up.</small><div class="rw"><div class="row">${phones}</div><button class="go l" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="go r" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>`;
 ig.onclick=e=>{const n=e.target.closest("button")?.dataset.n;if(n)grid.querySelectorAll(".item")[n-1].click()};
 grid.children[8].before(ig);
+// row moves by itself while on screen; any touch, wheel, key or arrow press hands control to the visitor
+const row=ig.querySelector(".row"),[goL,goR]=ig.querySelectorAll(".go"),rtl=getComputedStyle(row).direction==="rtl";
+const step=()=>row.children[1].getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap),atEnd=()=>Math.abs(row.scrollLeft)+row.clientWidth>=row.scrollWidth-6;
+const move=d=>row.scrollBy({left:d*step(),behavior:"smooth"}),sync=()=>{const s=Math.abs(row.scrollLeft)<6,e=atEnd();goL.disabled=rtl?e:s;goR.disabled=rtl?s:e};
+let timer=0;const stop=()=>{clearInterval(timer);seen.disconnect()};
+const seen=new IntersectionObserver(([x])=>{clearInterval(timer);if(x.isIntersecting)timer=setInterval(()=>{if(!box.open)atEnd()?row.scrollTo({left:0,behavior:"smooth"}):move(rtl?-1:1)},2600)},{threshold:.5});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)seen.observe(row);
+["pointerdown","wheel","keydown"].forEach(t=>ig.addEventListener(t,stop,{passive:true}));
+goL.onclick=()=>move(-1);goR.onclick=()=>move(1);row.addEventListener("scroll",sync,{passive:true});addEventListener("resize",sync);sync();
 box.onclick=e=>{if(e.target.tagName!=="IMG")box.close()};
 </script>
 </body>

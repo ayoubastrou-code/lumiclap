@@ -73,6 +73,8 @@ h2{font:400 clamp(32px,4vw,52px)/1.05 'El Messiri',serif;letter-spacing:-.02em;m
 .ts{display:flex;justify-content:space-around;height:40px;align-items:center}.ts svg:first-child{height:40px;padding:8px 0;box-sizing:content-box;height:23px;border-bottom:2px solid}.ts svg+svg{color:#737373}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px}.tiles img{aspect-ratio:3/4}
 [dir=rtl] .fl{transform:scaleX(-1)}
+.rw{position:relative}.go{position:absolute;top:calc(50% - 34px);z-index:2;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 6px 20px rgba(22,19,15,.3);cursor:pointer;transition:opacity .2s}
+.go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.go.l{left:-16px}.go.r{right:-16px}.go:disabled{opacity:0;pointer-events:none}
 @media(max-width:520px){.phone{zoom:.7}.row{gap:12px;padding-bottom:28px}}
 .steps,.prices{display:grid;gap:20px}
 .steps{grid-template-columns:repeat(3,1fr)}
@@ -157,9 +159,18 @@ const T={posts:"المنشورات",dir:"img-ar",ago:"قبل يومين"};
 const P=[[31,"fanoos.abayat","#3b2c17",["2,418","96","41","187"],"ليالي رمضان وصلت ✨",1],[21,"neela.thobes","#27406b",["1,932","74","28","143"],"أزرق الخليل، بتطريز كثيف.",0],[37,"kahk.kids","#c9628a",["3,106","158","62","291"],"فستان العيد لأميرتك 🎀",1],[17,"hara.hoodies.shop","#1467e0",["2,075","112","37","164"],"شو رأيكم باللون؟",0],[13,"aqeeq.coats","#5b1622",["1,274","52","19","88"],"أحمر قانٍ، ترنش جلد.",0],[27,"zaytoona.denim","#7a5716",["1,688","61","24","97"],"جينز البلد، بتطريز على الجيوب.",1]];
 const phones=P.map(([n,h,k,c,x,on])=>post({b:D[n-1][0],h,k},n,c,x,on)).join("");
 const ig=document.createElement("div");ig.className="ig";
-ig.innerHTML=`<h2>هكذا تظهر على إنستغرام</h2><small>نماذج توضيحية: الحسابات والأرقام ليست حقيقية.</small><div class="row">${phones}</div>`;
+ig.innerHTML=`<h2>هكذا تظهر على إنستغرام</h2><small>نماذج توضيحية: الحسابات والأرقام ليست حقيقية.</small><div class="rw"><div class="row">${phones}</div><button class="go l" aria-label="تحريك لليسار"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="go r" aria-label="تحريك لليمين"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>`;
 ig.onclick=e=>{const n=e.target.closest("button")?.dataset.n;if(n)grid.querySelectorAll(".item")[n-1].click()};
 grid.children[8].before(ig);
+// row moves by itself while on screen; any touch, wheel, key or arrow press hands control to the visitor
+const row=ig.querySelector(".row"),[goL,goR]=ig.querySelectorAll(".go"),rtl=getComputedStyle(row).direction==="rtl";
+const step=()=>row.children[1].getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap),atEnd=()=>Math.abs(row.scrollLeft)+row.clientWidth>=row.scrollWidth-6;
+const move=d=>row.scrollBy({left:d*step(),behavior:"smooth"}),sync=()=>{const s=Math.abs(row.scrollLeft)<6,e=atEnd();goL.disabled=rtl?e:s;goR.disabled=rtl?s:e};
+let timer=0;const stop=()=>{clearInterval(timer);seen.disconnect()};
+const seen=new IntersectionObserver(([x])=>{clearInterval(timer);if(x.isIntersecting)timer=setInterval(()=>{if(!box.open)atEnd()?row.scrollTo({left:0,behavior:"smooth"}):move(rtl?-1:1)},2600)},{threshold:.5});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)seen.observe(row);
+["pointerdown","wheel","keydown"].forEach(t=>ig.addEventListener(t,stop,{passive:true}));
+goL.onclick=()=>move(-1);goR.onclick=()=>move(1);row.addEventListener("scroll",sync,{passive:true});addEventListener("resize",sync);sync();
 box.onclick=e=>{if(e.target.tagName!=="IMG")box.close()};
 </script>
 </body>
